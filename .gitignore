@@ -6,3 +6,7 @@ logs/
 .smithery/stdio/index.js
 .smithery/stdio/*.wasm
 .smithery/stdio/*.mcpb
+
+# Claude Code: personal settings and session worktrees stay local
+.claude/settings.local.json
+.claude/worktrees/

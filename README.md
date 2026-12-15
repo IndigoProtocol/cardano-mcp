@@ -376,6 +376,25 @@ Then restart Claude Desktop.
 - All transaction signing happens locally before submission
 - No private keys are ever transmitted
 
+## Development
+
+Before opening a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md). It covers
+the checks a PR must pass, how to test without signing or submitting a
+transaction, and how we treat code written with AI agents. Conventions and known
+pitfalls for coding agents and newcomers are in [AGENTS.md](AGENTS.md) (Claude
+Code reads it through `CLAUDE.md`).
+
+Requires Node.js >= 22.23.4 (or >= 24.22.1) and npm.
+
+```bash
+git clone https://github.com/IndigoProtocol/cardano-mcp.git
+cd cardano-mcp
+npm ci
+npm run typecheck   # type-check without emitting
+npm run build       # bundle with esbuild and copy the WASM files (scripts/build.sh)
+npm run smoke       # pack, install the tarball in an empty folder, start it with no seed
+```
+
 ## Related Projects
 
 - [Indigo MCP](https://github.com/IndigoProtocol/indigo-mcp) — 57 tools for Indigo Protocol (CDPs, staking, stability pools, DEX)
@@ -393,4 +412,4 @@ By using this Cardano MCP Server and all related tools and technology ("MCP"), y
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
